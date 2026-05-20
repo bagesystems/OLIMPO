@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academia Olimpo – Artes Marciais | Bagé</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9960A;
+    --gold-light: #F0C040;
+    --gold-dim: #7A5800;
+    --red: #B01C1C;
+    --red-bright: #E02020;
+    --black: #060606;
+    --dark: #0D0D0D;
+    --surface: #141414;
+    --surface2: #1C1C1C;
+    --white: #F5F0E8;
+    --muted: #888;
+    --font-hero: 'Bebas Neue', sans-serif;
+    --font-ui: 'Rajdhani', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 40px; height: 40px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.15s ease-out, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.5;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.3;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: linear-gradient(to bottom, rgba(6,6,6,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: var(--font-hero);
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    color: var(--gold-light);
+    text-decoration: none;
+    position: relative;
+  }
+  .nav-logo span { color: var(--red-bright); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.25s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold-light);
+    border: none;
+    padding: 0.55rem 1.6rem;
+    cursor: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: background 0.25s, transform 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--white); transform: scaleX(1.04); }
+
+  /* HERO */
+  #hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(176,28,28,0.18) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 20%, rgba(201,150,10,0.12) 0%, transparent 50%),
+                var(--black);
+  }
+
+  /* Animated geometric lines */
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .hero-lines svg {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+    padding: 2rem;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--font-hero);
+    font-size: clamp(5rem, 14vw, 12rem);
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .hero-title .accent { color: var(--gold-light); }
+  .hero-title .red { color: var(--red-bright); }
+
+  .hero-sub {
+    font-family: var(--font-ui);
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.7s forwards;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.95s forwards;
+  }
+
+  .btn-primary {
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold-light);
+    padding: 0.9rem 2.5rem;
+    text-decoration: none;
+    cursor: none;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--white);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: transparent;
+    border: 1px solid rgba(245,240,232,0.25);
+    padding: 0.9rem 2.5rem;
+    text-decoration: none;
+    cursor: none;
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  /* SCROLL INDICATOR */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.4s forwards;
+  }
+  .scroll-indicator span {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* MODALITIES */
+  #modalities {
+    position: relative;
+    padding: 7rem 3rem;
+    overflow: hidden;
+  }
+
+  .section-label {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: var(--font-hero);
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 4rem;
+  }
+
+  .modalities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .modality-card {
+    background: var(--dark);
+    padding: 2.5rem;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .modality-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold-light);
+    transition: width 0.4s ease;
+  }
+  .modality-card:hover { background: var(--surface); }
+  .modality-card:hover::before { width: 100%; }
+
+  .modality-number {
+    font-family: var(--font-hero);
+    font-size: 5rem;
+    line-height: 1;
+    color: rgba(201,150,10,0.08);
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    transition: color 0.3s;
+  }
+  .modality-card:hover .modality-number { color: rgba(201,150,10,0.15); }
+
+  .modality-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .modality-name {
+    font-family: var(--font-hero);
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .modality-desc {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* STATS */
+  #stats {
+    padding: 6rem 3rem;
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+  #stats::before {
+    content: 'OLIMPO';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    font-family: var(--font-hero);
+    font-size: 20vw;
+    color: rgba(255,255,255,0.02);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    position: relative;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .stat-item:hover { border-color: var(--gold-dim); }
+  .stat-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(201,150,10,0.05), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .stat-item:hover::after { opacity: 1; }
+
+  .stat-number {
+    font-family: var(--font-hero);
+    font-size: clamp(3rem, 6vw, 5rem);
+    color: var(--gold-light);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.5rem;
+    display: block;
+  }
+
+  /* ABOUT / PHILOSOPHY */
+  #about {
+    padding: 8rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 500px;
+  }
+
+  .about-shape {
+    position: absolute;
+    border: 1px solid rgba(201,150,10,0.3);
+  }
+  .about-shape.s1 {
+    inset: 0;
+    clip-path: polygon(0 10%, 90% 0, 100% 90%, 10% 100%);
+    background: var(--surface);
+  }
+  .about-shape.s2 {
+    top: 20px; left: 20px; right: 20px; bottom: 20px;
+    clip-path: polygon(0 10%, 90% 0, 100% 90%, 10% 100%);
+    border-color: rgba(176,28,28,0.3);
+    animation: rotateSlow 20s linear infinite;
+  }
+
+  .about-emblem {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 180px; height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface2);
+    border: 2px solid var(--gold-dim);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+  .about-emblem-text {
+    font-family: var(--font-hero);
+    font-size: 3rem;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .about-emblem-sub {
+    font-family: var(--font-ui);
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .about-stars {
+    position: absolute;
+    bottom: 2rem; right: 2rem;
+    display: flex;
+    gap: 4px;
+  }
+  .star { color: var(--gold-light); font-size: 1.2rem; }
+
+  .about-text .section-title { margin-bottom: 1.5rem; }
+
+  .about-p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: rgba(245,240,232,0.7);
+    margin-bottom: 1.5rem;
+  }
+
+  .review-block {
+    border-left: 2px solid var(--gold-dim);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+  }
+  .review-text {
+    font-family: var(--font-ui);
+    font-size: 1.1rem;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.6;
+  }
+  .review-author {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  /* REVIEWS */
+  #reviews {
+    padding: 7rem 3rem;
+    background: var(--black);
+    overflow: hidden;
+  }
+
+  .reviews-track-wrapper {
+    overflow: hidden;
+    margin-top: 3rem;
+    -webkit-mask: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+  .reviews-track {
+    display: flex;
+    gap: 1.5rem;
+    width: max-content;
+    animation: slidingReviews 30s linear infinite;
+  }
+  .reviews-track:hover { animation-play-state: paused; }
+
+  .review-card {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem;
+    width: 340px;
+    flex-shrink: 0;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .review-card:hover { border-color: var(--gold-dim); }
+  .review-card-quote {
+    font-family: var(--font-hero);
+    font-size: 4rem;
+    color: var(--gold-dim);
+    line-height: 0.8;
+    margin-bottom: 0.5rem;
+  }
+  .review-card-text {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.75);
+    margin-bottom: 1.5rem;
+  }
+  .review-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .review-card-stars { color: var(--gold-light); font-size: 0.85rem; letter-spacing: 2px; }
+  .review-card-ago {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: var(--font-ui);
+    letter-spacing: 0.1em;
+  }
+
+  /* SCHEDULE / CTA */
+  #cta {
+    padding: 8rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,150,10,0.1) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: var(--font-hero);
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    line-height: 0.9;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+  }
+
+  .hours-grid {
+    display: inline-grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06);
+    margin: 3rem auto;
+    text-align: left;
+    max-width: 700px;
+    width: 100%;
+  }
+  .hours-cell {
+    background: var(--surface);
+    padding: 1.2rem 1.5rem;
+  }
+  .hours-day {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .hours-time {
+    font-family: var(--font-hero);
+    font-size: 1.4rem;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+  }
+
+  .btn-whatsapp {
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: #25D366;
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    cursor: none;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: filter 0.25s, transform 0.2s;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  }
+  .btn-whatsapp:hover { filter: brightness(1.15); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .footer-logo {
+    font-family: var(--font-hero);
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+  }
+  .footer-logo span { color: var(--red-bright); }
+
+  .footer-info {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  .footer-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .footer-badge::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+    margin: 0;
+  }
+
+  /* FLOATING PARTICLES */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: particleFloat var(--dur) var(--delay) infinite;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.3; transform: scaleY(0.7); }
+  }
+  @keyframes rotateSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes slidingReviews {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes particleFloat {
+    0% { transform: translateY(100vh); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-20px); opacity: 0; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+  @keyframes drawLine {
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { height: 300px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    #hero, #modalities, #stats, #about, #reviews, #cta { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .hours-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Floating Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">OLIMPO<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#modalities">Modalidades</a></li>
+    <li><a href="#about">Sobre</a></li>
+    <li><a href="#reviews">Avaliações</a></li>
+    <li><a href="#cta">Horários</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Começar Agora</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <!-- Animated diagonal lines -->
+      <line x1="-100" y1="200" x2="1300" y2="600" stroke="rgba(201,150,10,0.08)" stroke-width="1" stroke-dasharray="8 16" class="hero-line-anim"/>
+      <line x1="-100" y1="350" x2="1300" y2="750" stroke="rgba(201,150,10,0.05)" stroke-width="1" stroke-dasharray="8 24"/>
+      <line x1="600" y1="-50" x2="200" y2="850" stroke="rgba(176,28,28,0.07)" stroke-width="1" stroke-dasharray="4 20"/>
+      <!-- Hexagon outline -->
+      <polygon points="600,100 750,193 750,380 600,473 450,380 450,193" fill="none" stroke="rgba(201,150,10,0.12)" stroke-width="1" filter="url(#glow)"/>
+      <polygon points="600,120 730,205 730,365 600,450 470,365 470,205" fill="none" stroke="rgba(201,150,10,0.06)" stroke-width="0.5"/>
+      <!-- Corner accents -->
+      <path d="M80,80 L80,40 L120,40" fill="none" stroke="rgba(201,150,10,0.4)" stroke-width="1.5"/>
+      <path d="M1120,80 L1120,40 L1080,40" fill="none" stroke="rgba(201,150,10,0.4)" stroke-width="1.5"/>
+      <path d="M80,720 L80,760 L120,760" fill="none" stroke="rgba(201,150,10,0.4)" stroke-width="1.5"/>
+      <path d="M1120,720 L1120,760 L1080,760" fill="none" stroke="rgba(201,150,10,0.4)" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Academia de Artes Marciais &mdash; Bagé, RS</p>
+    <h1 class="hero-title">
+      <span class="accent">OL</span>IMPO<br>
+      <span class="red">FIGHT</span>
+    </h1>
+    <p class="hero-sub">Disciplina &bull; Respeito &bull; Superação &bull; Excelência</p>
+    <div class="hero-ctas">
+      <a href="#modalities" class="btn-primary"><span>Ver Modalidades</span></a>
+      <a href="#cta" class="btn-outline">Agendar Visita</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Role para baixo</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MODALITIES -->
+<section id="modalities">
+  <div class="reveal">
+    <p class="section-label">O que praticamos</p>
+    <h2 class="section-title">Nossas<br><span style="color:var(--gold-light)">Modalidades</span></h2>
+  </div>
+
+  <div class="modalities-grid reveal">
+    <div class="modality-card">
+      <div class="modality-number">01</div>
+      <div class="modality-icon">🥋</div>
+      <div class="modality-name">Jiu-Jitsu</div>
+      <p class="modality-desc">A arte suave que transforma o corpo e a mente. Técnica, posicionamento e submissão para todos os níveis.</p>
+    </div>
+    <div class="modality-card">
+      <div class="modality-number">02</div>
+      <div class="modality-icon">🥊</div>
+      <div class="modality-name">Muay Thai</div>
+      <p class="modality-desc">O esporte nacional tailandês. Socos, chutes, joelhadas e cotoveladas em um treino completo de alta intensidade.</p>
+    </div>
+    <div class="modality-card">
+      <div class="modality-number">03</div>
+      <div class="modality-icon">⚔️</div>
+      <div class="modality-name">MMA</div>
+      <p class="modality-desc">Mixed Martial Arts — combinação das melhores artes marciais para combate completo em pé e no chão.</p>
+    </div>
+    <div class="modality-card">
+      <div class="modality-number">04</div>
+      <div class="modality-icon">🥋</div>
+      <div class="modality-name">Judô</div>
+      <p class="modality-desc">Arte marcial olímpica com foco em projeções, quedas e imobilizações. Equilíbrio e controle do adversário.</p>
+    </div>
+    <div class="modality-card">
+      <div class="modality-number">05</div>
+      <div class="modality-icon">🏋️</div>
+      <div class="modality-name">Boxe</div>
+      <p class="modality-desc">A nobre arte do boxe. Condicionamento físico superior, coordenação, velocidade e potência de soco.</p>
+    </div>
+    <div class="modality-card">
+      <div class="modality-number">06</div>
+      <div class="modality-icon">🌟</div>
+      <div class="modality-name">Kids & Teens</div>
+      <p class="modality-desc">Turmas especiais para crianças e adolescentes. Desenvolve disciplina, respeito e autoconfiança desde cedo.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <span class="stat-number" data-target="500">0</span>
+      <span class="stat-label">Alunos Ativos</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <span class="stat-number" data-target="10">0</span>
+      <span class="stat-label">Anos de História</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <span class="stat-number" data-target="6">0</span>
+      <span class="stat-label">Modalidades</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <span class="stat-number" data-target="5">0</span>
+      <span class="stat-label">Estrelas Google</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-shape s1"></div>
+    <div class="about-shape s2"></div>
+    <div class="about-emblem">
+      <div class="about-emblem-text">⚡</div>
+      <div class="about-emblem-text" style="font-size:1.4rem; margin-top:0.2rem; letter-spacing:0.1em">OLIMPO</div>
+      <div class="about-emblem-sub">Bagé · RS</div>
+    </div>
+    <div class="about-stars">
+      <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      <span style="font-family:var(--font-ui);font-size:0.8rem;color:var(--gold);margin-left:6px;font-weight:700">5.0</span>
+    </div>
+  </div>
+
+  <div class="about-text reveal">
+    <p class="section-label">Nossa Filosofia</p>
+    <h2 class="section-title">Forjados<br><span style="color:var(--gold-light)">para Vencer</span></h2>
+
+    <p class="about-p">A Academia Olimpo nasceu da paixão pelas artes marciais e da convicção de que a prática marcial transforma vidas. Em Bagé, somos referência em qualidade de ensino e ambiente acolhedor — onde cada aluno é tratado como um campeão em formação.</p>
+
+    <p class="about-p">Nossos professores são profissionais altamente qualificados, comprometidos com o desenvolvimento técnico, físico e emocional de cada praticante — do iniciante ao competidor.</p>
+
+    <div class="review-block">
+      <p class="review-text">"Ambiente muito agradável e organizado. Boa qualidade dos profissionais e do ambiente!"</p>
+      <p class="review-author">— Avaliação Google · 5 estrelas</p>
+    </div>
+
+    <div class="review-block">
+      <p class="review-text">"Tudo de bom, onde esqueço muita coisa ruim."</p>
+      <p class="review-author">— Avaliação Google · 5 estrelas</p>
+    </div>
+
+    <a href="#cta" class="btn-primary" style="display:inline-block;margin-top:2rem"><span>Conheça a Academia</span></a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reveal">
+    <p class="section-label">O que dizem nossos alunos</p>
+    <h2 class="section-title">Avaliações<br><span style="color:var(--gold-light)">Reais</span></h2>
+  </div>
+
+  <div class="reviews-track-wrapper">
+    <div class="reviews-track" id="reviewsTrack">
+      <!-- Cards duplicados para loop infinito -->
+      <div class="review-card">
+        <div class="review-card-quote">"</div>
+        <p class="review-card-text">Ambiente muito agradável e organizado. Os professores são extremamente dedicados e comprometidos.</p>
+        <div class="review-card-footer">
+          <span class="review-card-stars">★★★★★</span>
+          <span class="review-card-ago">1 ano atrás</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-quote">"</div>
+        <p class="review-card-text">Excelente experiência! Boa qualidade dos profissionais e do ambiente. Recomendo muito!</p>
+        <div class="review-card-footer">
+          <span class="review-card-stars">★★★★★</span>
+          <span class="review-card-ago">4 anos atrás</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-quote">"</div>
+        <p class="review-card-text">Tudo de bom, onde esqueço muita coisa ruim. O treino me ajudou muito mentalmente.</p>
+        <div class="review-card-footer">
+          <span class="review-card-stars">★★★★★</span>
+          <span class="review-card-ago">3 anos atrás</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-quote">"</div>
+        <p class="review-card-text">Academia incrível! Os instrutores são muito pacientes e a evolução é visível desde o primeiro mês.</p>
+        <div class="review-card-footer">
+          <span class="review-card-stars">★★★★★</span>
+          <span class="review-card-ago">2 anos atrás</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-quote">"</div>
+        <p class="review-card-text">Melhor academia de Bagé! Estrutura de primeira, profissionais qualificados e turmas para todas as idades.</p>
+        <div class="review-card-footer">
+          <span class="review-card-stars">★★★★★</span>
+          <span class="review-card-ago">6 meses atrás</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-quote">"</div>
+        <p class="review-card-text">Meus filhos praticam aqui há dois anos. Crescimento enorme em disciplina e respeito. Obrigada Olimpo!</p>
+        <div class="review-card-footer">
+          <span class="review-card-stars">★★★★★</span>
+          <span class="review-card-ago">8 meses atrás</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-quote">"</div>
+        <p class="review-card-text">Comecei sem nenhuma experiência em artes marciais. Hoje treino 3x por semana e não me arrependo nenhum dia!</p>
+        <div class="review-card-footer">
+          <span class="review-card-stars">★★★★★</span>
+          <span class="review-card-ago">1 ano atrás</span>
+        </div>
+      </div>
+      <!-- Duplicados para loop -->
+      <div class="review-card">
+        <div class="review-card-quote">"</div>
+        <p class="review-card-text">Ambiente muito agradável e organizado. Os professores são extremamente dedicados e comprometidos.</p>
+        <div class="review-card-footer">
+          <span class="review-card-stars">★★★★★</span>
+          <span class="review-card-ago">1 ano atrás</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-quote">"</div>
+        <p class="review-card-text">Excelente experiência! Boa qualidade dos profissionais e do ambiente. Recomendo muito!</p>
+        <div class="review-card-footer">
+          <span class="review-card-stars">★★★★★</span>
+          <span class="review-card-ago">4 anos atrás</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-quote">"</div>
+        <p class="review-card-text">Tudo de bom, onde esqueço muita coisa ruim. O treino me ajudou muito mentalmente.</p>
+        <div class="review-card-footer">
+          <span class="review-card-stars">★★★★★</span>
+          <span class="review-card-ago">3 anos atrás</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-quote">"</div>
+        <p class="review-card-text">Academia incrível! Os instrutores são muito pacientes e a evolução é visível desde o primeiro mês.</p>
+        <div class="review-card-footer">
+          <span class="review-card-stars">★★★★★</span>
+          <span class="review-card-ago">2 anos atrás</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-quote">"</div>
+        <p class="review-card-text">Melhor academia de Bagé! Estrutura de primeira, profissionais qualificados e turmas para todas as idades.</p>
+        <div class="review-card-footer">
+          <span class="review-card-stars">★★★★★</span>
+          <span class="review-card-ago">6 meses atrás</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-quote">"</div>
+        <p class="review-card-text">Meus filhos praticam aqui há dois anos. Crescimento enorme em disciplina e respeito. Obrigada Olimpo!</p>
+        <div class="review-card-footer">
+          <span class="review-card-stars">★★★★★</span>
+          <span class="review-card-ago">8 meses atrás</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-quote">"</div>
+        <p class="review-card-text">Comecei sem nenhuma experiência em artes marciais. Hoje treino 3x por semana e não me arrependo nenhum dia!</p>
+        <div class="review-card-footer">
+          <span class="review-card-stars">★★★★★</span>
+          <span class="review-card-ago">1 ano atrás</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="reveal">
+    <p class="section-label">Venha treinar</p>
+    <h2 class="cta-title">Comece Sua<br><span style="color:var(--gold-light)">Jornada</span><br><span style="color:var(--red-bright)">Hoje.</span></h2>
+    <p class="cta-sub">A Academia Olimpo está aberta e pronta para receber você. Nossa primeira aula é gratuita — venha conhecer.</p>
+  </div>
+
+  <div class="hours-grid reveal">
+    <div class="hours-cell">
+      <span class="hours-day">Segunda – Sexta</span>
+      <span class="hours-time">07:00 – 22:00</span>
+    </div>
+    <div class="hours-cell">
+      <span class="hours-day">Sábado</span>
+      <span class="hours-time">08:00 – 18:00</span>
+    </div>
+    <div class="hours-cell">
+      <span class="hours-day">Domingo</span>
+      <span class="hours-time">Consulte</span>
+    </div>
+  </div>
+
+  <div class="cta-buttons reveal">
+    <a href="https://wa.me/5553900000000" class="btn-whatsapp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      WhatsApp
+    </a>
+    <a href="https://maps.google.com/?q=Academia+Olimpo+Bage" class="btn-outline" style="cursor:none">
+      📍 Como Chegar
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">OLIMPO<span>.</span></div>
+  <div class="footer-info">
+    Academia de Artes Marciais Olimpo<br>
+    Bagé, Rio Grande do Sul<br>
+    Abre às 07:00 · Fecha às 22:00
+  </div>
+  <div class="footer-badge">
+    Aberto Agora
+  </div>
+</footer>
+
+<script>
+  // Cursor personalizado
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width='20px'; cursor.style.height='20px'; ring.style.width='60px'; ring.style.height='60px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width='12px'; cursor.style.height='12px'; ring.style.width='40px'; ring.style.height='40px'; });
+  });
+
+  // Partículas flutuantes
+  const pContainer = document.getElementById('particles');
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `left:${Math.random()*100}%; --dur:${6+Math.random()*12}s; --delay:${Math.random()*10}s; opacity:${0.3+Math.random()*0.5};`;
+    pContainer.appendChild(p);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Counter animation
+  function animCounter(el) {
+    const target = +el.dataset.target;
+    const suffix = target >= 5 && el.parentElement.querySelector('.stat-label').textContent.includes('Estrela') ? '.0' : '+';
+    const dur = 2000;
+    const start = performance.now();
+    function update(now) {
+      const elapsed = Math.min((now - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - elapsed, 3);
+      el.textContent = Math.floor(ease * target) + (elapsed === 1 ? suffix : '+');
+      if (elapsed < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  const counters = document.querySelectorAll('.stat-number[data-target]');
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { animCounter(e.target); counterObserver.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  counters.forEach(el => counterObserver.observe(el));
+
+  // Parallax suave no hero
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    const heroContent = document.querySelector('.hero-content');
+    if (heroContent) heroContent.style.transform = `translateY(${y * 0.3}px)`;
+    const heroBg = document.querySelector('.hero-bg');
+    if (heroBg) heroBg.style.transform = `translateY(${y * 0.15}px)`;
+  });
+
+  // Nav background ao scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 80
+      ? 'rgba(6,6,6,0.98)'
+      : 'linear-gradient(to bottom, rgba(6,6,6,0.95), transparent)';
+  });
+</script>
+</body>
+</html>
